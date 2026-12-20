@@ -41,6 +41,7 @@ async def lifespan(app: FastAPI):
     app.state.classification_service = cls_svc
     app.state.temperature_service = reg_svc
     app.state.load_errors = errors
+
     meta_path = ARTIFACT_DIR / "model_metadata.json"
     app.state.metadata = (
         json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
@@ -54,7 +55,10 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
-app.mount("/static", StaticFiles(directory=str(TEMPLATES_DIR)), name="static")
+
+if TEMPLATES_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=str(TEMPLATES_DIR)), name="static")
+
 app.include_router(classification_router)
 app.include_router(temperature_router)
 
