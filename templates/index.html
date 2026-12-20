@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExoVet — NASA Exoplanet ML &amp; Prediction Platform</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="orbit-dot"></span>
+      <div>
+        <h1>ExoVet</h1>
+        <p class="subtitle">NASA Exoplanet Machine Learning &amp; Prediction Platform</p>
+      </div>
+    </div>
+    <div id="health-pill" class="health-pill loading">Checking models...</div>
+  </header>
+
+  <main class="container">
+    <section class="grid-two">
+      <!-- Functionality A: Classification -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag">Functionality A</span>
+            <h2>Exoplanet Classification</h2>
+            <p class="muted">Kepler KOI binary classifier (CONFIRMED vs FALSE POSITIVE)</p>
+          </div>
+          <button type="button" class="btn-ghost" id="fill-cls-sample">Load Sample</button>
+        </div>
+
+        <form id="classification-form" class="form-grid">
+          <label>koi_period (days)
+            <input type="number" step="any" name="koi_period" required value="12.5" />
+          </label>
+          <label>koi_impact
+            <input type="number" step="any" name="koi_impact" value="0.25" />
+          </label>
+          <label>koi_duration (hrs)
+            <input type="number" step="any" name="koi_duration" required value="3.4" />
+          </label>
+          <label>koi_depth (ppm)
+            <input type="number" step="any" name="koi_depth" value="850" />
+          </label>
+          <label>koi_model_snr
+            <input type="number" step="any" name="koi_model_snr" value="42" />
+          </label>
+          <label>koi_steff (K)
+            <input type="number" step="any" name="koi_steff" value="5600" />
+          </label>
+          <label>koi_slogg
+            <input type="number" step="any" name="koi_slogg" value="4.4" />
+          </label>
+          <label>koi_srad (R☉)
+            <input type="number" step="any" name="koi_srad" value="1.0" />
+          </label>
+          <label>koi_prad (R⊕)
+            <input type="number" step="any" name="koi_prad" value="1.8" />
+          </label>
+          <label>koi_teq (K)
+            <input type="number" step="any" name="koi_teq" value="820" />
+          </label>
+
+          <button type="submit" class="btn-primary span-two">Classify Candidate</button>
+        </form>
+
+        <div id="classification-result" class="result-box hidden"></div>
+      </article>
+
+      <!-- Functionality B: Equilibrium Temperature -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag">Functionality B</span>
+            <h2>Equilibrium Temperature</h2>
+            <p class="muted">Planetary Systems composite regressor (Kelvin)</p>
+          </div>
+          <button type="button" class="btn-ghost" id="fill-temp-sample">Load Sample</button>
+        </div>
+
+        <form id="temperature-form" class="form-grid">
+          <label class="span-two">pl_orbsmax (AU)
+            <input type="number" step="any" name="pl_orbsmax" required value="0.05" />
+          </label>
+          <label>st_teff (K)
+            <input type="number" step="any" name="st_teff" required value="5700" />
+          </label>
+          <label>st_rad (R☉)
+            <input type="number" step="any" name="st_rad" required value="1.05" />
+          </label>
+
+          <button type="submit" class="btn-primary span-two">Predict Temperature</button>
+        </form>
+
+        <div id="temperature-result" class="result-box hidden"></div>
+      </article>
+    </section>
+
+    <!-- Model Information & Evaluation Metrics -->
+    <section class="card metrics-section">
+      <div class="card-header">
+        <div>
+          <span class="tag">Telemetry</span>
+          <h2>Model Information &amp; Evaluation Metrics</h2>
+          <p class="muted">Loaded from <code>artifact/model_metadata.json</code> via <code>/model-info</code></p>
+        </div>
+      </div>
+      <div id="model-info-grid" class="metrics-grid">
+        <p class="muted">Loading model telemetry...</p>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <strong>Experimental ML Disclaimer:</strong> Predictions produced by ExoVet are experimental machine learning
+      outputs trained on historical NASA Exoplanet Archive snapshots and do <strong>not</strong> constitute official
+      NASA dispositions or verified astronomical determinations.
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

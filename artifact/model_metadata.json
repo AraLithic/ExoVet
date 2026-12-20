@@ -1,0 +1,88 @@
+{
+  "trained_at_utc": "2026-12-20T04:14:40.714331+00:00",
+  "classification": {
+    "model_name": "ExoVet KOI Classifier",
+    "algorithm": "XGBClassifier",
+    "dataset": "koi_cumulative.csv",
+    "target": "koi_disposition",
+    "classes": [
+      "FALSE POSITIVE",
+      "CONFIRMED"
+    ],
+    "features": [
+      "koi_period",
+      "koi_impact",
+      "koi_duration",
+      "koi_depth",
+      "koi_model_snr",
+      "koi_steff",
+      "koi_slogg",
+      "koi_srad",
+      "koi_prad",
+      "koi_teq"
+    ],
+    "train_rows": 5860,
+    "test_rows": 1466,
+    "scale_pos_weight": 1.6697,
+    "random_state": 42,
+    "metrics": {
+      "accuracy": 0.9216,
+      "precision": 0.869,
+      "recall": 0.9308,
+      "f1_score": 0.8989,
+      "roc_auc": 0.976,
+      "confusion_matrix": [
+        [
+          840,
+          77
+        ],
+        [
+          38,
+          511
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "FALSE POSITIVE",
+        "CONFIRMED"
+      ]
+    }
+  },
+  "temperature_regression": {
+    "model_name": "ExoVet Equilibrium Temperature Regressor",
+    "algorithm": "XGBRegressor",
+    "baseline_algorithm": "LinearRegression",
+    "dataset": "ps_composite.csv",
+    "target": "pl_eqt",
+    "unit": "Kelvin",
+    "features": [
+      "pl_orbsmax",
+      "st_teff",
+      "st_rad"
+    ],
+    "train_rows": 3536,
+    "test_rows": 885,
+    "random_state": 42,
+    "metrics": {
+      "r2": 0.9404,
+      "mae": 65.2072,
+      "rmse": 106.9484
+    },
+    "model_comparison": {
+      "LinearRegression": {
+        "r2": 0.2343,
+        "mae": 300.0446,
+        "rmse": 383.2625
+      },
+      "RandomForestRegressor": {
+        "r2": 0.9318,
+        "mae": 66.2978,
+        "rmse": 114.4026
+      },
+      "XGBRegressor": {
+        "r2": 0.9404,
+        "mae": 65.2072,
+        "rmse": 106.9484
+      }
+    }
+  }
+}
