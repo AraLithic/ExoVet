@@ -1,8 +1,9 @@
-# ExoVet — NASA Exoplanet Machine Learning & Prediction Platform
+# NASA Exoplanet Machine Learning & Prediction Platform by Umair
 
 ExoVet is a full-stack machine learning web application built with **Python 3.12**, **FastAPI**, **XGBoost**, **Scikit-learn**, vanilla HTML/CSS/JS, and **Docker** using two historical NASA Exoplanet Archive datasets.
 
-> **Experimental ML Disclaimer:** Predictions produced by ExoVet are experimental machine learning outputs and do **not** constitute official NASA determinations or verified astronomical dispositions.
+- **Live Deployment:** https://exovet-05wh.onrender.com/
+- **API Docs (Swagger):** https://exovet-05wh.onrender.com/docs
 
 ## 1. Project Objectives & Functionalities
 
